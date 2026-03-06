@@ -1,0 +1,1313 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sports Data Learn | Python & SQL</title>
+    <!-- Fuentes Google -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Iconos FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- PrismJS para resaltado de código -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="app-layout">
+        <!-- BARRA LATERAL (SIDEBAR) -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <i class="fa-solid fa-chart-line logo-icon"></i>
+                <h1 class="logo-text">Sports<span>Data</span>Learn</h1>
+            </div>
+
+            <nav class="sidebar-nav">
+                <h2 class="nav-title">CONTENIDO (TEORÍA)</h2>
+                <ul>
+                    <li><button class="nav-btn active" data-target="view-content-python"><i
+                                class="fa-brands fa-python"></i> Curso Python</button></li>
+                    <li><button class="nav-btn" data-target="view-content-sql"><i class="fa-solid fa-database"></i>
+                            Curso SQL</button></li>
+                </ul>
+
+                <h2 class="nav-title">EJERCICIOS (PRÁCTICA)</h2>
+                <ul>
+                    <li><button class="nav-btn" data-target="view-exe-python"><i class="fa-solid fa-code"></i> Retos
+                            Python</button></li>
+                    <li><button class="nav-btn" data-target="view-exe-sql"><i class="fa-solid fa-server"></i> Retos
+                            SQL</button></li>
+                </ul>
+            </nav>
+
+            <div class="sidebar-footer">
+                <p>Basado en "Preparacion master1"</p>
+            </div>
+        </aside>
+
+        <!-- CONTENIDO PRINCIPAL -->
+        <main class="main-content">
+            <!-- Header Móvil (solo visible < 768px -> gestionado en CSS) -->
+            <header class="mobile-header">
+                <i class="fa-solid fa-chart-line logo-icon"></i> SportsDataLearn
+                <button id="mobile-menu-btn"><i class="fa-solid fa-bars"></i></button>
+            </header>
+
+            <div class="content-wrapper">
+
+                <!-- VISTA 1: CONTENIDO PYTHON -->
+                <section id="view-content-python" class="view-section active">
+                    <header class="view-header">
+                        <h2>Python para Análisis Deportivo</h2>
+                        <p>Domina las bases de la programación aplicadas al scouting y análisis de rendimiento.</p>
+                    </header>
+
+                    <div class="progress-container">
+                        <div class="progress-bar-wrap">
+                            <div class="progress-bar" id="progress-py-theory" style="width: 0%;"></div>
+                        </div>
+                        <span class="progress-text">0% Completado</span>
+                    </div>
+
+                    <div class="lesson-accordion">
+                        <!-- Lección 1 -->
+                        <div class="lesson-card accordion-item" id="py-1">
+                            <div class="accordion-header">
+                                <h3>1. Introducción y Variables <i class="fa-solid fa-futbol sports-icon"></i></h3>
+                                <i class="fa-solid fa-chevron-down toggle-icon"></i>
+                            </div>
+                            <div class="accordion-body">
+                                <p>Las variables son como las taquillas del vestuario: guardan información con un nombre
+                                    para poder usarla luego. En el análisis deportivo, guardamos nombres de equipos,
+                                    fechas o estadísticas clave.</p>
+                                <div class="code-wrapper">
+                                    <pre><code class="language-python"># Asignación de variables
+equipo_local = "Real Madrid"
+equipo_visitante = "Barcelona"
+goles_local = 2
+goles_visitante = 1
+
+print(f"Resultado final: {equipo_local} {goles_local} - {goles_visitante} {equipo_visitante}")</code></pre>
+                                </div>
+                                <div class="takeaway-note">
+                                    <strong><i class="fa-solid fa-lightbulb"></i> Clave a recordar:</strong>
+                                    <ul>
+                                        <li>Usa nombres de variables claros y concisos (snake_case) para recordar qué
+                                            datos guardas.</li>
+                                    </ul>
+                                </div>
+                                <button class="btn btn-outline mark-done-btn" data-target="py-1"><i
+                                        class="fa-regular fa-square-check"></i> Marcar Completado</button>
+                            </div>
+                        </div>
+
+                        <!-- Lección 2 -->
+                        <div class="lesson-card accordion-item" id="py-2">
+                            <div class="accordion-header">
+                                <h3>2. Tipos de Datos Básicos <i class="fa-solid fa-stopwatch sports-icon"></i></h3>
+                                <i class="fa-solid fa-chevron-down toggle-icon"></i>
+                            </div>
+                            <div class="accordion-body">
+                                <p>Representan la naturaleza de nuestra información. Usamos textos (strings) para
+                                    nombres, enteros (int) para goles, decimales (float) para porcentajes de posesión y
+                                    booleanos (bool) para estados como 'lesionado'.</p>
+                                <div class="code-wrapper">
+                                    <pre><code class="language-python">nombre_jugador = "Vinicius Jr"  # str
+edad = 23                       # int
+promedio_goles_partido = 0.65   # float
+estatus_lesionado = False       # bool
+
+print(f"{nombre_jugador} ({edad} años). Promedio: {promedio_goles_partido}. Lesionado: {estatus_lesionado}")</code></pre>
+                                </div>
+                                <div class="takeaway-note">
+                                    <strong><i class="fa-solid fa-lightbulb"></i> Clave a recordar:</strong>
+                                    <ul>
+                                        <li>Saber el tipo de dato es clave. No puedes sumar un texto (str) con un número
+                                            (int) sin convertirlos.</li>
+                                    </ul>
+                                </div>
+                                <button class="btn btn-outline mark-done-btn" data-target="py-2"><i
+                                        class="fa-regular fa-square-check"></i> Marcar Completado</button>
+                            </div>
+                        </div>
+
+                        <!-- Lección 3 -->
+                        <div class="lesson-card accordion-item" id="py-3">
+                            <div class="accordion-header">
+                                <h3>3. Operadores y Expresiones <i class="fa-solid fa-chart-bar sports-icon"></i></h3>
+                                <i class="fa-solid fa-chevron-down toggle-icon"></i>
+                            </div>
+                            <div class="accordion-body">
+                                <p>Calculamos métricas usando matemáticas y comparamos rendimientos usando lógica. Los
+                                    operadores nos dicen si un equipo marca más que otro o calculan la diferencia de
+                                    goles general.</p>
+                                <div class="code-wrapper">
+                                    <pre><code class="language-python">goles_favor = 45
+goles_contra = 20
+diferencia_goles = goles_favor - goles_contra
+
+# Comparación (Balance de goles)
+tiene_balance_positivo = diferencia_goles > 0
+
+print(f"Diferencia de goles: {diferencia_goles}")
+print(f"¿Balance positivo?: {tiene_balance_positivo}")</code></pre>
+                                </div>
+                                <div class="takeaway-note">
+                                    <strong><i class="fa-solid fa-lightbulb"></i> Clave a recordar:</strong>
+                                    <ul>
+                                        <li>Los operadores relacionales (>, <,==) siempre devuelven un valor booleano
+                                                (True o False).</li>
+                                    </ul>
+                                </div>
+                                <button class="btn btn-outline mark-done-btn" data-target="py-3"><i
+                                        class="fa-regular fa-square-check"></i> Marcar Completado</button>
+                            </div>
+                        </div>
+
+                        <!-- Lección 4 -->
+                        <div class="lesson-card accordion-item" id="py-4">
+                            <div class="accordion-header">
+                                <h3>4. Estructuras Condicionales (if/elif/else) <i
+                                        class="fa-solid fa-sitemap sports-icon"></i></h3>
+                                <i class="fa-solid fa-chevron-down toggle-icon"></i>
+                            </div>
+                            <div class="accordion-body">
+                                <p>Tomamos decisiones en el código basadas en los datos. Por ejemplo, clasificar en qué
+                                    competición juega un equipo de la liga según su posición final en la tabla.</p>
+                                <div class="code-wrapper">
+                                    <pre><code class="language-python">posicion = 3
+
+if posicion <= 4:
+    print("Clasificado a Champions League 🏆")
+elif posicion <= 6:
+    print("Clasificado a Europa League 🌍")
+else:
+    print("Fuera de puestos europeos")</code></pre>
+                                </div>
+                                <div class="takeaway-note">
+                                    <strong><i class="fa-solid fa-lightbulb"></i> Clave a recordar:</strong>
+                                    <ul>
+                                        <li>El orden importa. Python evalúa las condiciones de arriba hacia abajo y
+                                            ejecuta solo la primera que sea verdadera.</li>
+                                    </ul>
+                                </div>
+                                <button class="btn btn-outline mark-done-btn" data-target="py-4"><i
+                                        class="fa-regular fa-square-check"></i> Marcar Completado</button>
+                            </div>
+                        </div>
+
+                        <!-- Lección 5 -->
+                        <div class="lesson-card accordion-item" id="py-5">
+                            <div class="accordion-header">
+                                <h3>5. Bucles (while, for) <i class="fa-solid fa-rotate sports-icon"></i></h3>
+                                <i class="fa-solid fa-chevron-down toggle-icon"></i>
+                            </div>
+                            <div class="accordion-body">
+                                <p>Permiten repetir acciones múltiples veces. Podemos repasar todos los partidos de una
+                                    jornada de forma automática o procesar 5 lanzamientos desde el punto de penalti.</p>
+                                <div class="code-wrapper">
+                                    <pre><code class="language-python"># Simulación de penaltis
+print("Empieza la tanta de penaltis:")
+for tiro in range(1, 6):
+    if tiro % 2 == 0:
+        print(f"Tiro {tiro}: ¡GOL! ⚽")
+    else:
+        print(f"Tiro {tiro}: Fallado ❌")</code></pre>
+                                </div>
+                                <div class="takeaway-note">
+                                    <strong><i class="fa-solid fa-lightbulb"></i> Clave a recordar:</strong>
+                                    <ul>
+                                        <li>El bucle 'for' es perfecto cuando sabes cuántas veces repetir. Funciona
+                                            genial con 'range()'. El bucle 'while' se usa cuando no sabes la cantidad de
+                                            ciclos.</li>
+                                    </ul>
+                                </div>
+                                <button class="btn btn-outline mark-done-btn" data-target="py-5"><i
+                                        class="fa-regular fa-square-check"></i> Marcar Completado</button>
+                            </div>
+                        </div>
+
+                        <!-- Lección 6 -->
+                        <div class="lesson-card accordion-item" id="py-6">
+                            <div class="accordion-header">
+                                <h3>6. Listas (Estructuras de datos) <i class="fa-solid fa-users sports-icon"></i></h3>
+                                <i class="fa-solid fa-chevron-down toggle-icon"></i>
+                            </div>
+                            <div class="accordion-body">
+                                <p>Imagina que tienes la alineación de tu equipo. Las <strong>listas</strong> te
+                                    permiten almacenar múltiples elementos en una sola variable, e iterar sobre ellos.
+                                    Además, podemos añadir con `append` o filtrar con `if`.</p>
+                                <div class="code-wrapper">
+                                    <pre><code class="language-python"># Plantilla de jugadores (Nombre, Posición, Rating)
+plantilla = [
+    ("Oblak", "POR", 89),
+    ("Griezmann", "DEL", 88),
+    ("Koke", "MED", 84),
+    ("Llorente", "MED", 85)
+]
+
+# Añadir nuevo fichaje
+plantilla.append(("Sorloth", "DEL", 83))
+
+# Buscar jugadores destacados
+print("Jugadores top:")
+for jugador in plantilla:
+    nombre, posicion, rating = jugador
+    if rating > 85:
+        print(f"- {nombre} es {posicion} estrella.")</code></pre>
+                                </div>
+                                <div class="takeaway-note">
+                                    <strong><i class="fa-solid fa-lightbulb"></i> Clave a recordar:</strong>
+                                    <ul>
+                                        <li>Las listas <code>[]</code> son ordenadas, mutables (puedes cambiar sus
+                                            elementos) y pueden anidar más datos.</li>
+                                    </ul>
+                                </div>
+                                <button class="btn btn-outline mark-done-btn" data-target="py-6"><i
+                                        class="fa-regular fa-square-check"></i> Marcar Completado</button>
+                            </div>
+                        </div>
+
+                        <!-- Lección 7 -->
+                        <div class="lesson-card accordion-item" id="py-7">
+                            <div class="accordion-header">
+                                <h3>7. Diccionarios <i class="fa-solid fa-book sports-icon"></i></h3>
+                                <i class="fa-solid fa-chevron-down toggle-icon"></i>
+                            </div>
+                            <div class="accordion-body">
+                                <p>Almacenan datos en formato <strong>clave:valor</strong>. Son ideales para guardar
+                                    estadísticas tabulares o perfilar rápidamente todos los datos que le pertenecen a UN
+                                    solo jugador.</p>
+                                <div class="code-wrapper">
+                                    <pre><code class="language-python"># Rendimiento goleador
+goles_equipo = {
+    "Alvaro Morata": 15, 
+    "Antoine Griezmann": 16, 
+    "Angel Correa": 8
+}
+
+# Añadir un nuevo dato o actualizar
+goles_equipo["Memphis Depay"] = 5
+goles_equipo["Alvaro Morata"] += 1
+
+print(f"Goles de Griezmann: {goles_equipo['Antoine Griezmann']}")</code></pre>
+                                </div>
+                                <div class="takeaway-note">
+                                    <strong><i class="fa-solid fa-lightbulb"></i> Clave a recordar:</strong>
+                                    <ul>
+                                        <li>Las claves de un diccionario deben ser únicas. Si sobreescribes una clave
+                                            existente, se actualiza el valor asociado. Usa `dict[clave]` para acceder
+                                            ultrarrápido al dato.</li>
+                                    </ul>
+                                </div>
+                                <button class="btn btn-outline mark-done-btn" data-target="py-7"><i
+                                        class="fa-regular fa-square-check"></i> Marcar Completado</button>
+                            </div>
+                        </div>
+
+                        <!-- Lección 8 -->
+                        <div class="lesson-card accordion-item" id="py-8">
+                            <div class="accordion-header">
+                                <h3>8. Tuplas y Conjuntos <i class="fa-solid fa-layer-group sports-icon"></i></h3>
+                                <i class="fa-solid fa-chevron-down toggle-icon"></i>
+                            </div>
+                            <div class="accordion-body">
+                                <p>Las <strong>tuplas</strong> son listas inmutables, ideales para proteger coordenadas
+                                    permanentes del campo de juego. Los <strong>conjuntos (sets)</strong> eliminan los
+                                    repetidos automáticamente, perfectos para extraer qué nacionalidades hay en una
+                                    larga plantilla.</p>
+                                <div class="code-wrapper">
+                                    <pre><code class="language-python"># Tupla (No se puede cambiar)
+coordenada_banderin_izquierdo = (0, 0)
+coordenada_banderin_derecho = (100, 0)
+
+# Conjunto (Elimina duplicados automágicamente)
+nacionalidades = {"ESP", "FRA", "ARG", "ESP", "ARG", "BRA"}
+print(f"Nacionalidades únicas de la plantilla: {nacionalidades}")</code></pre>
+                                </div>
+                                <div class="takeaway-note">
+                                    <strong><i class="fa-solid fa-lightbulb"></i> Clave a recordar:</strong>
+                                    <ul>
+                                        <li>Usa tuplas <code>()</code> para datos estáticos (meses del año o dimensiones
+                                            de un campo). Usa conjuntos <code>{'a'}</code> para filtros matemáticos y
+                                            agrupamiento único.</li>
+                                    </ul>
+                                </div>
+                                <button class="btn btn-outline mark-done-btn" data-target="py-8"><i
+                                        class="fa-regular fa-square-check"></i> Marcar Completado</button>
+                            </div>
+                        </div>
+
+                        <!-- Lección 9 -->
+                        <div class="lesson-card accordion-item" id="py-9">
+                            <div class="accordion-header">
+                                <h3>9. Funciones (def) <i class="fa-solid fa-code sports-icon"></i></h3>
+                                <i class="fa-solid fa-chevron-down toggle-icon"></i>
+                            </div>
+                            <div class="accordion-body">
+                                <p>Las funciones agrupan un bloque de código para realizar una tarea específica. Al
+                                    crear pequeñas funciones reutilizables (ej: calcular puntos), mantienes el código
+                                    limpio como una pizarra táctica impecable.</p>
+                                <div class="code-wrapper">
+                                    <pre><code class="language-python">def calcular_puntos(victorias, empates):
+    puntos_v = victorias * 3
+    puntos_e = empates * 1
+    total = puntos_v + puntos_e
+    return total
+
+puntos_madrid = calcular_puntos(victorias=25, empates=5)
+puntos_barsa = calcular_puntos(victorias=24, empates=7)
+
+print(f"Puntos R.Madrid: {puntos_madrid}")
+print(f"Puntos FC.Barcelona: {puntos_barsa}")</code></pre>
+                                </div>
+                                <div class="takeaway-note">
+                                    <strong><i class="fa-solid fa-lightbulb"></i> Clave a recordar:</strong>
+                                    <ul>
+                                        <li>El <code>return</code> le da al programa el resultado procesado para
+                                            guardarlo en variable, si usas <code>print</code> solo lo escupe a consola
+                                            pero tu código no "recuerda" el valor.</li>
+                                    </ul>
+                                </div>
+                                <button class="btn btn-outline mark-done-btn" data-target="py-9"><i
+                                        class="fa-regular fa-square-check"></i> Marcar Completado</button>
+                            </div>
+                        </div>
+
+                        <!-- Lección 10 -->
+                        <div class="lesson-card accordion-item" id="py-10">
+                            <div class="accordion-header">
+                                <h3>10. Manejo de Archivos CSV <i class="fa-solid fa-file-csv sports-icon"></i></h3>
+                                <i class="fa-solid fa-chevron-down toggle-icon"></i>
+                            </div>
+                            <div class="accordion-body">
+                                <p>La inteligencia deportiva comienza con la extracción de datos en formato CSV.
+                                    Almacenar tus scripts en memoria es solo el principio, necesitas volcarlo en hojas
+                                    reales de reportes.</p>
+                                <div class="code-wrapper">
+                                    <pre><code class="language-python"># Ejemplo de escritura y salvado de archivo
+alineacion_hoy = ["Oblak", "Molina", "Witsel", "Gimenez", "Lino"]
+
+# "w" indica Write, escribirá encima
+with open('11_titular.txt', 'w') as archivo:
+    for defensa in alineacion_hoy:
+        archivo.write(f"{defensa}\n")
+
+print("Se ha generado la alineación exitosamente. Revisa el archivo 11_titular.txt")</code></pre>
+                                </div>
+                                <div class="takeaway-note">
+                                    <strong><i class="fa-solid fa-lightbulb"></i> Clave a recordar:</strong>
+                                    <ul>
+                                        <li>La instrucción estructural <code>with open() as</code> asegura que el
+                                            archivo se cierre correctamente al terminar, protegiendo tus datos pase lo
+                                            que pase.</li>
+                                    </ul>
+                                </div>
+                                <button class="btn btn-outline mark-done-btn" data-target="py-10"><i
+                                        class="fa-regular fa-square-check"></i> Marcar Completado</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+
+                <!-- VISTA 2: CONTENIDO SQL -->
+                <section id="view-content-sql" class="view-section">
+                    <header class="view-header">
+                        <h2>SQL para Bases de Datos Deportivas</h2>
+                        <p>Aprende a consultar hojas de partidos, perfiles de jugadores y estadísticas de torneos.</p>
+                    </header>
+
+                    <div class="progress-container">
+                        <div class="progress-bar-wrap">
+                            <div class="progress-bar" id="progress-sql-theory" style="width: 0%;"></div>
+                        </div>
+                        <span class="progress-text">0% Completado</span>
+                    </div>
+
+                    <div class="lesson-accordion">
+                        <!-- Lección 1 -->
+                        <div class="lesson-card accordion-item" id="sql-1">
+                            <div class="accordion-header">
+                                <h3>1. Bases de Datos Relacionales <i class="fa-solid fa-server sports-icon"></i></h3>
+                                <i class="fa-solid fa-chevron-down toggle-icon"></i>
+                            </div>
+                            <div class="accordion-body">
+                                <p>Los datos en SQL viven estructurados en <strong>Tablas</strong> (formadas por filas y
+                                    columnas). En fútbol, tendrías una tabla de Jugadores, otra de Equipos y otra de
+                                    Partidos, comunicándose entre ellas mediante identificadores.</p>
+                                <div class="code-wrapper">
+                                    <pre><code class="language-sql">-- Concepto Mental Estructural
+-- TABLA EQUIPOS
+-- id | nombre     | ciudad
+-- 1  | Atleti     | Madrid
+-- 2  | Real Betis | Sevilla</code></pre>
+                                </div>
+                                <div class="takeaway-note">
+                                    <strong><i class="fa-solid fa-lightbulb"></i> Clave a recordar:</strong>
+                                    <ul>
+                                        <li>Piensa en hojas de Excel interconectadas. Cada fila es un registro único (un
+                                            jugador), cada columna es un atributo (su nombre, su edad...).</li>
+                                    </ul>
+                                </div>
+                                <button class="btn btn-outline mark-done-btn" data-target="sql-1"><i
+                                        class="fa-regular fa-square-check"></i> Marcar Completado</button>
+                            </div>
+                        </div>
+
+                        <!-- Lección 2 -->
+                        <div class="lesson-card accordion-item" id="sql-2">
+                            <div class="accordion-header">
+                                <h3>2. DDL: CREATE TABLE <i class="fa-solid fa-hammer sports-icon"></i></h3>
+                                <i class="fa-solid fa-chevron-down toggle-icon"></i>
+                            </div>
+                            <div class="accordion-body">
+                                <p>El lenguaje de definición de datos (DDL) es el arquitecto. Define la estructura antes
+                                    de que entren los datos, asegurando que un 'gol' sea siempre un número y no un texto
+                                    por error.</p>
+                                <div class="code-wrapper">
+                                    <pre><code class="language-sql">CREATE TABLE jugadores (
+    id INT PRIMARY KEY,
+    nombre VARCHAR(100),
+    equipo_id INT,
+    goles INT,
+    posicion VARCHAR(3)
+);
+
+-- Se acaba de crear la plantilla vacía.</code></pre>
+                                </div>
+                                <div class="takeaway-note">
+                                    <strong><i class="fa-solid fa-lightbulb"></i> Clave a recordar:</strong>
+                                    <ul>
+                                        <li>La 'PRIMARY KEY' es el DNI del registro. Nunca se repite y permite enlazar
+                                            tablas de manera segura.</li>
+                                    </ul>
+                                </div>
+                                <button class="btn btn-outline mark-done-btn" data-target="sql-2"><i
+                                        class="fa-regular fa-square-check"></i> Marcar Completado</button>
+                            </div>
+                        </div>
+
+                        <!-- Lección 3 -->
+                        <div class="lesson-card accordion-item" id="sql-3">
+                            <div class="accordion-header">
+                                <h3>3. DDL: ALTER y DROP <i class="fa-solid fa-sliders sports-icon"></i></h3>
+                                <i class="fa-solid fa-chevron-down toggle-icon"></i>
+                            </div>
+                            <div class="accordion-body">
+                                <p>A veces cambian las reglas del juego. Quizás ahora necesitamos registrar asistencias
+                                    o borrar una tabla obsoleta de un torneo que ya no existe.</p>
+                                <div class="code-wrapper">
+                                    <pre><code class="language-sql">-- Añadir nueva columna a la tabla
+ALTER TABLE jugadores
+ADD asistencias INT DEFAULT 0;
+
+-- Eliminar tabla entera (¡PELIGRO!)
+-- DROP TABLE jugadores_retirados;</code></pre>
+                                </div>
+                                <div class="takeaway-note">
+                                    <strong><i class="fa-solid fa-lightbulb"></i> Clave a recordar:</strong>
+                                    <ul>
+                                        <li>ALTER modifica la estructura sin perder datos, pero DROP volatiliza todo su
+                                            contenido irremediablemente.</li>
+                                    </ul>
+                                </div>
+                                <button class="btn btn-outline mark-done-btn" data-target="sql-3"><i
+                                        class="fa-regular fa-square-check"></i> Marcar Completado</button>
+                            </div>
+                        </div>
+
+                        <!-- Lección 4 -->
+                        <div class="lesson-card accordion-item" id="sql-4">
+                            <div class="accordion-header">
+                                <h3>4. DML: INSERT <i class="fa-solid fa-arrow-right-to-bracket sports-icon"></i></h3>
+                                <i class="fa-solid fa-chevron-down toggle-icon"></i>
+                            </div>
+                            <div class="accordion-body">
+                                <p>Es hora de poblar las tablas. El mercado de fichajes inicia introduciendo nuestros
+                                    jugadores a la base de datos utilizando comandos de manipulación (DML).</p>
+                                <div class="code-wrapper">
+                                    <pre><code class="language-sql">INSERT INTO jugadores (id, nombre, goles, posicion)
+VALUES 
+(1, 'Lamine Yamal', 4, 'DEL'),
+(2, 'Pedri', 2, 'MED'),
+(3, 'Cubo', 5, 'MED');
+
+-- ¡La plantilla oficial ha sido registrada!</code></pre>
+                                </div>
+                                <div class="takeaway-note">
+                                    <strong><i class="fa-solid fa-lightbulb"></i> Clave a recordar:</strong>
+                                    <ul>
+                                        <li>Asegúrate de que los valores coinciden exactamente en el mismo orden que las
+                                            columnas especificadas entre paréntesis.</li>
+                                    </ul>
+                                </div>
+                                <button class="btn btn-outline mark-done-btn" data-target="sql-4"><i
+                                        class="fa-regular fa-square-check"></i> Marcar Completado</button>
+                            </div>
+                        </div>
+
+                        <!-- Lección 5 -->
+                        <div class="lesson-card accordion-item" id="sql-5">
+                            <div class="accordion-header">
+                                <h3>5. SELECT Básico y DISTINCT <i class="fa-solid fa-magnifying-glass sports-icon"></i>
+                                </h3>
+                                <i class="fa-solid fa-chevron-down toggle-icon"></i>
+                            </div>
+                            <div class="accordion-body">
+                                <p>Traer datos específicos y descartar duplicados. Ideal para ver qué posiciones
+                                    tácticas existen en nuestra base de datos sin repetirlas mil veces en el reporte.
+                                </p>
+                                <div class="code-wrapper">
+                                    <pre><code class="language-sql">-- Traer posiciones únicas
+SELECT DISTINCT posicion 
+FROM jugadores;
+
+-- Resultado esperado: DEL, MED, POR, DEF</code></pre>
+                                </div>
+                                <div class="takeaway-note">
+                                    <strong><i class="fa-solid fa-lightbulb"></i> Clave a recordar:</strong>
+                                    <ul>
+                                        <li>SELECT es el rey indiscutible de SQL; DISTINCT actúa como un filtro natural
+                                            que colapsa filas con valores repetidos idénticos.</li>
+                                    </ul>
+                                </div>
+                                <button class="btn btn-outline mark-done-btn" data-target="sql-5"><i
+                                        class="fa-regular fa-square-check"></i> Marcar Completado</button>
+                            </div>
+                        </div>
+
+                        <!-- Lección 6 -->
+                        <div class="lesson-card accordion-item" id="sql-6">
+                            <div class="accordion-header">
+                                <h3>6. WHERE + Filtros Avanzados <i class="fa-solid fa-filter sports-icon"></i></h3>
+                                <i class="fa-solid fa-chevron-down toggle-icon"></i>
+                            </div>
+                            <div class="accordion-body">
+                                <p>El comando SELECT escoge las columnas y WHERE filtra las filas. Es como buscar en una
+                                    plataforma de scouting a un perfil súper específico para el próximo mercado de
+                                    fichajes.</p>
+                                <div class="code-wrapper">
+                                    <pre><code class="language-sql">-- Extraer mediocentros con más de 2 goles
+SELECT nombre, goles 
+FROM jugadores 
+WHERE posicion = 'MED' AND goles > 2;
+
+-- O buscar equipos que empiecen por "Real"
+SELECT nombre FROM equipos WHERE nombre LIKE 'Real%';</code></pre>
+                                </div>
+                                <div class="takeaway-note">
+                                    <strong><i class="fa-solid fa-lightbulb"></i> Clave a recordar:</strong>
+                                    <ul>
+                                        <li>Puedes cruzar condiciones matemáticas usando AND, OR, IN ('MED','DEL') y
+                                            búsquedas de texto borrosas con LIKE.</li>
+                                    </ul>
+                                </div>
+                                <button class="btn btn-outline mark-done-btn" data-target="sql-6"><i
+                                        class="fa-regular fa-square-check"></i> Marcar Completado</button>
+                            </div>
+                        </div>
+
+                        <!-- Lección 7 -->
+                        <div class="lesson-card accordion-item" id="sql-7">
+                            <div class="accordion-header">
+                                <h3>7. ORDER BY y LIMIT <i class="fa-solid fa-sort sports-icon"></i></h3>
+                                <i class="fa-solid fa-chevron-down toggle-icon"></i>
+                            </div>
+                            <div class="accordion-body">
+                                <p>El ordenamiento es vital para las tablas de clasificación, el pichichi o el zamora.
+                                    Usar LIMIT nos asegura sacar el Top 3 y no traer millones de registros innecesarios.
+                                </p>
+                                <div class="code-wrapper">
+                                    <pre><code class="language-sql">-- Obtener los 3 máximos goleadores del torneo
+SELECT nombre, goles 
+FROM jugadores 
+ORDER BY goles DESC 
+LIMIT 3;</code></pre>
+                                </div>
+                                <div class="takeaway-note">
+                                    <strong><i class="fa-solid fa-lightbulb"></i> Clave a recordar:</strong>
+                                    <ul>
+                                        <li><code>DESC</code> ordena de mayor a menor. <code>ASC</code> es de menor a
+                                            mayor. LIMIT previene sobrecargas en la red.</li>
+                                    </ul>
+                                </div>
+                                <button class="btn btn-outline mark-done-btn" data-target="sql-7"><i
+                                        class="fa-regular fa-square-check"></i> Marcar Completado</button>
+                            </div>
+                        </div>
+
+                        <!-- Lección 8 -->
+                        <div class="lesson-card accordion-item" id="sql-8">
+                            <div class="accordion-header">
+                                <h3>8. Agregaciones (COUNT, SUM, AVG) <i class="fa-solid fa-calculator sports-icon"></i>
+                                </h3>
+                                <i class="fa-solid fa-chevron-down toggle-icon"></i>
+                            </div>
+                            <div class="accordion-body">
+                                <p>Calculadoras dentro de SQL. Estas funciones no devuelven filas sueltas individuales,
+                                    sino que realizan un cálculo global de la columna entera y devuelven el agregado
+                                    unificado.</p>
+                                <div class="code-wrapper">
+                                    <pre><code class="language-sql">-- Métricas globales de la temporada
+SELECT 
+  COUNT(nombre) AS num_jugadores,
+  SUM(goles) AS total_goles,
+  AVG(goles) AS media_goles_jugador
+FROM jugadores;</code></pre>
+                                </div>
+                                <div class="takeaway-note">
+                                    <strong><i class="fa-solid fa-lightbulb"></i> Clave a recordar:</strong>
+                                    <ul>
+                                        <li>Siempre dale un alias <code>(AS nuevo_nombre)</code> al resultado de estas
+                                            funciones matemáticas para que el programa que recoja estos datos lo
+                                            reconozca fácilmente.</li>
+                                    </ul>
+                                </div>
+                                <button class="btn btn-outline mark-done-btn" data-target="sql-8"><i
+                                        class="fa-regular fa-square-check"></i> Marcar Completado</button>
+                            </div>
+                        </div>
+
+                        <!-- Lección 9 -->
+                        <div class="lesson-card accordion-item" id="sql-9">
+                            <div class="accordion-header">
+                                <h3>9. GROUP BY y HAVING <i class="fa-solid fa-layer-group sports-icon"></i></h3>
+                                <i class="fa-solid fa-chevron-down toggle-icon"></i>
+                            </div>
+                            <div class="accordion-body">
+                                <p>Rompe el conjunto total en sub-grupos (ej: sumar los goles pero agrupados por
+                                    EQUIPO). WHERE se usa para filtrar antes de agrupar; si quieres filtrar resultados
+                                    calculados, entra a la cancha HAVING.</p>
+                                <div class="code-wrapper">
+                                    <pre><code class="language-sql">-- Promedio de goles por equipo 
+-- Solo mostrar los equipos muy ofensivos
+SELECT equipo_id, SUM(goles) AS goles_totales
+FROM jugadores
+GROUP BY equipo_id
+HAVING SUM(goles) >= 10;</code></pre>
+                                </div>
+                                <div class="takeaway-note">
+                                    <strong><i class="fa-solid fa-lightbulb"></i> Clave a recordar:</strong>
+                                    <ul>
+                                        <li>WHERE evalúa individualidades en la tabla origen. HAVING evalúa la
+                                            agrupación resultante devuelta por el GROUP BY.</li>
+                                    </ul>
+                                </div>
+                                <button class="btn btn-outline mark-done-btn" data-target="sql-9"><i
+                                        class="fa-regular fa-square-check"></i> Marcar Completado</button>
+                            </div>
+                        </div>
+
+                        <!-- Lección 10 -->
+                        <div class="lesson-card accordion-item" id="sql-10">
+                            <div class="accordion-header">
+                                <h3>10. Subconsultas básicas (IN, EXISTS) <i
+                                        class="fa-solid fa-boxes-stacked sports-icon"></i></h3>
+                                <i class="fa-solid fa-chevron-down toggle-icon"></i>
+                            </div>
+                            <div class="accordion-body">
+                                <p>Consiste en anidar una consulta dentro de otra consulta. Ideal para dinámicas
+                                    transversales como: "Dame los jugadores de todos aquellos equipos que la temporada
+                                    pasada jugaron la Champions League".</p>
+                                <div class="code-wrapper">
+                                    <pre><code class="language-sql">SELECT nombre 
+FROM jugadores 
+WHERE equipo_id IN (
+    SELECT id 
+    FROM equipos 
+    WHERE clasificacion_uefa = 'Champions'
+);</code></pre>
+                                </div>
+                                <div class="takeaway-note">
+                                    <strong><i class="fa-solid fa-lightbulb"></i> Clave a recordar:</strong>
+                                    <ul>
+                                        <li>Las subconsultas se envuelven entre paréntesis <code>()</code> y normalmente
+                                            se ejecutan desde el WHERE. Funcionan desde adentro hacia afuera.</li>
+                                    </ul>
+                                </div>
+                                <button class="btn btn-outline mark-done-btn" data-target="sql-10"><i
+                                        class="fa-regular fa-square-check"></i> Marcar Completado</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+
+                <!-- VISTA 3: EJERCICIOS PYTHON -->
+                <section id="view-exe-python" class="view-section">
+                    <header class="view-header">
+                        <h2>Retos Prácticos: Python</h2>
+                        <p>Aplica tu conocimiento resolviendo estos problemas analíticos.</p>
+                    </header>
+
+                    <div class="progress-container">
+                        <div class="progress-bar-wrap">
+                            <div class="progress-bar" id="progress-py-exe" style="width: 0%;"></div>
+                        </div>
+                        <span id="text-py-exe" class="progress-text">0/8 Completado</span>
+                    </div>
+
+                    <div class="challenge-card">
+                        <span class="badge badge-easy">Básico</span>
+                        <h3>1. Filtrar la Convocatoria</h3>
+                        <p>Tienes una lista de jugadores lesionados y una lista de toda la plantilla. Escribe un código
+                            que imprima por consola solo los jugadores que <strong>SÍ están disponibles</strong> para
+                            jugar el fin de semana.</p>
+                        <div class="editor-wrap">
+                            <div class="editor-simulation">
+                                <textarea id="py-code-1" placeholder="# Escribe tu lógica aquí...
+plantilla = ['Oblak', 'Gimenez', 'Koke', 'Llorente', 'Griezmann']
+lesionados = ['Gimenez', 'Lemar']
+"></textarea>
+                            </div>
+                            <button class="btn btn-primary btn-run"
+                                onclick="runCodeSimulation('py-1', 'Oblak\nKoke\nLlorente\nGriezmann', 'py-exe')"><i
+                                    class="fa-solid fa-play"></i> Ejecutar Código</button>
+                        </div>
+                        <div class="output-console hidden" id="out-py-1"></div>
+                        <p class="hint-text"><i class="fa-solid fa-circle-question"></i> Pista: Usa un bucle
+                            <code>for</code> y chequea con <code>not in</code>.
+                        </p>
+                        <button class="btn btn-outline show-solution-btn"><i class="fa-solid fa-eye"></i> Ver
+                            Solución</button>
+                        <div class="solution-panel hidden">
+                            <pre><code class="language-python">for jugador in plantilla:
+    if jugador not in lesionados:
+        print(jugador)</code></pre>
+                        </div>
+                    </div>
+
+                    <div class="challenge-card">
+                        <span class="badge badge-easy">Básico</span>
+                        <h3>2. Promedio histórico de goles</h3>
+                        <p>Calcula y muestra por consola el promedio de goles usando la lista proporcionada. Usa
+                            funciones nativas de Python como sum() y len() si las conoces.</p>
+                        <div class="editor-wrap">
+                            <div class="editor-simulation">
+                                <textarea id="py-code-2" placeholder="goles_temporadas = [31, 26, 35, 34, 48]
+# Tu código aquí:
+"></textarea>
+                            </div>
+                            <button class="btn btn-primary btn-run"
+                                onclick="runCodeSimulation('py-2', 'Promedio: 34.8', 'py-exe')"><i
+                                    class="fa-solid fa-play"></i> Ejecutar Código</button>
+                        </div>
+                        <div class="output-console hidden" id="out-py-2"></div>
+                        <p class="hint-text"><i class="fa-solid fa-circle-question"></i> Pista: Divide la suma total
+                            (sum) entre la cantidad de elementos (len).</p>
+                        <button class="btn btn-outline show-solution-btn"><i class="fa-solid fa-eye"></i> Ver
+                            Solución</button>
+                        <div class="solution-panel hidden">
+                            <pre><code class="language-python">promedio = sum(goles_temporadas) / len(goles_temporadas)
+print(f"Promedio: {promedio}")</code></pre>
+                        </div>
+                    </div>
+
+                    <div class="challenge-card">
+                        <span class="badge badge-easy">Básico</span>
+                        <h3>3. Filtro por encima de la media</h3>
+                        <p>Dado un diccionario con los puntos de los equipos, filtra e imprime solo los nombres de los
+                            equipos que tienen puntos estrictamente superiores a la media general.</p>
+                        <div class="editor-wrap">
+                            <div class="editor-simulation">
+                                <textarea id="py-code-3" placeholder="puntos = {'Betis': 55, 'Sevilla': 41, 'Villarreal': 52, 'Valencia': 48}
+# Tu código:
+"></textarea>
+                            </div>
+                            <button class="btn btn-primary btn-run"
+                                onclick="runCodeSimulation('py-3', 'Betis\nVillarreal', 'py-exe')"><i
+                                    class="fa-solid fa-play"></i> Ejecutar Código</button>
+                        </div>
+                        <div class="output-console hidden" id="out-py-3"></div>
+                        <p class="hint-text"><i class="fa-solid fa-circle-question"></i> Pista: Pasa por todos los
+                            '.items()' o '.values()' del diccionario. La media es 49.0.</p>
+                        <button class="btn btn-outline show-solution-btn"><i class="fa-solid fa-eye"></i> Ver
+                            Solución</button>
+                        <div class="solution-panel hidden">
+                            <pre><code class="language-python">media = sum(puntos.values()) / len(puntos)
+for equipo, pts in puntos.items():
+    if pts > media:
+        print(equipo)</code></pre>
+                        </div>
+                    </div>
+
+                    <div class="challenge-card">
+                        <span class="badge badge-easy">Básico</span>
+                        <h3>4. Contar la racha de resultados</h3>
+                        <p>Dada una lista de resultados históricos ('V' victoria, 'E' empate, 'D' derrota), cuenta y
+                            muestra cuántas hay de cada tipo.</p>
+                        <div class="editor-wrap">
+                            <div class="editor-simulation">
+                                <textarea id="py-code-4" placeholder="resultados = ['V', 'V', 'E', 'D', 'V', 'E', 'D', 'V']
+# Tu código:
+"></textarea>
+                            </div>
+                            <button class="btn btn-primary btn-run"
+                                onclick="runCodeSimulation('py-4', 'Victorias: 4\nEmpates: 2\nDerrotas: 2', 'py-exe')"><i
+                                    class="fa-solid fa-play"></i> Ejecutar Código</button>
+                        </div>
+                        <div class="output-console hidden" id="out-py-4"></div>
+                        <p class="hint-text"><i class="fa-solid fa-circle-question"></i> Pista: Puedes usar un
+                            diccionario contador, o la función nativa lista.count('V').</p>
+                        <button class="btn btn-outline show-solution-btn"><i class="fa-solid fa-eye"></i> Ver
+                            Solución</button>
+                        <div class="solution-panel hidden">
+                            <pre><code class="language-python">v = resultados.count('V')
+e = resultados.count('E')
+d = resultados.count('D')
+print(f"Victorias: {v}\nEmpates: {e}\nDerrotas: {d}")</code></pre>
+                        </div>
+                    </div>
+
+                    <div class="challenge-card">
+                        <span class="badge badge-mid">Intermedio</span>
+                        <h3>5. Función Promedio con seguridad</h3>
+                        <p>Crea una función llamada <code>calcular_media(goles)</code> que calcule el promedio de goles.
+                            Si la lista está vacía, debe retornar 0 para evitar errores matemáticos.</p>
+                        <div class="editor-wrap">
+                            <div class="editor-simulation">
+                                <textarea id="py-code-5" placeholder="def calcular_media(goles):
+    # Escribe tu función
+    pass
+    
+print(calcular_media([2,0,1,3]))
+print(calcular_media([]))"></textarea>
+                            </div>
+                            <button class="btn btn-primary btn-run"
+                                onclick="runCodeSimulation('py-5', '1.5\n0', 'py-exe')"><i class="fa-solid fa-play"></i>
+                                Ejecutar Código</button>
+                        </div>
+                        <div class="output-console hidden" id="out-py-5"></div>
+                        <p class="hint-text"><i class="fa-solid fa-circle-question"></i> Pista: Usa if len(goles) == 0
+                            al principio de tu función.</p>
+                        <button class="btn btn-outline show-solution-btn"><i class="fa-solid fa-eye"></i> Ver
+                            Solución</button>
+                        <div class="solution-panel hidden">
+                            <pre><code class="language-python">def calcular_media(goles):
+    if len(goles) == 0:
+        return 0
+    return sum(goles) / len(goles)</code></pre>
+                        </div>
+                    </div>
+
+                    <div class="challenge-card">
+                        <span class="badge badge-mid">Intermedio</span>
+                        <h3>6. Generador de Ptos. Ligueros</h3>
+                        <p>Crea una macro de código que procese un diccionario de rachas y devuelva un diccionario con
+                            los puntos totales calculados. (V=3 pts, E=1 pt, D=0 pts).</p>
+                        <div class="editor-wrap">
+                            <div class="editor-simulation">
+                                <textarea id="py-code-6" placeholder="rachas = {'Madrid': ['V', 'V', 'E'], 'Osasuna': ['E', 'D', 'V']}
+# Tu lógica:"></textarea>
+                            </div>
+                            <button class="btn btn-primary btn-run"
+                                onclick="runCodeSimulation('py-6', '{&apos;Madrid&apos;: 7, &apos;Osasuna&apos;: 4}', 'py-exe')"><i
+                                    class="fa-solid fa-play"></i> Ejecutar Código</button>
+                        </div>
+                        <div class="output-console hidden" id="out-py-6"></div>
+                        <p class="hint-text"><i class="fa-solid fa-circle-question"></i> Pista: Crea un `puntos = {}`
+                            vacío. Itera con `for eq, res in rachas.items():` y cuenta el contenido.</p>
+                        <button class="btn btn-outline show-solution-btn"><i class="fa-solid fa-eye"></i> Ver
+                            Solución</button>
+                        <div class="solution-panel hidden">
+                            <pre><code class="language-python">puntos = {}
+for equipo, res in rachas.items():
+    ptos = res.count('V')*3 + res.count('E')*1
+    puntos[equipo] = ptos
+print(puntos)</code></pre>
+                        </div>
+                    </div>
+
+                    <div class="challenge-card">
+                        <span class="badge badge-mid">Intermedio</span>
+                        <h3>7. Procesar Dataset CSV Simulado</h3>
+                        <p>Procesa esta lista de textos simulando lectura un csv <code>['Jugador,Goles']</code> e
+                            imprime el Top 3 con más goles formatado.</p>
+                        <div class="editor-wrap">
+                            <div class="editor-simulation">
+                                <textarea id="py-code-7" placeholder="lineas_csv = ['Messi,25', 'Ronaldo,24', 'Benzema,27', 'Lewandowski,30', 'Haaland,36']
+# Extrae y ordena..."></textarea>
+                            </div>
+                            <button class="btn btn-primary btn-run"
+                                onclick="runCodeSimulation('py-7', '1. Haaland: 36\n2. Lewandowski: 30\n3. Benzema: 27', 'py-exe')"><i
+                                    class="fa-solid fa-play"></i> Ejecutar Código</button>
+                        </div>
+                        <div class="output-console hidden" id="out-py-7"></div>
+                        <p class="hint-text"><i class="fa-solid fa-circle-question"></i> Pista: Usa .split(',') para
+                            cada linea temporal. Mete todo en una lista de tuplas tipo (nombre, goles_int) y usa
+                            .sort().</p>
+                        <button class="btn btn-outline show-solution-btn"><i class="fa-solid fa-eye"></i> Ver
+                            Solución</button>
+                        <div class="solution-panel hidden">
+                            <pre><code class="language-python">datos = []
+for l in lineas_csv:
+    nom, gol = l.split(',')
+    datos.append((nom, int(gol)))
+datos.sort(key=lambda x: x[1], reverse=True)
+for i, j in enumerate(datos[:3]):
+    print(f"{i+1}. {j[0]}: {j[1]}")</code></pre>
+                        </div>
+                    </div>
+
+                    <div class="challenge-card">
+                        <span class="badge badge-mid">Intermedio</span>
+                        <h3>8. Simular Motor Próxima Jornada</h3>
+                        <p>Actualiza dinámicamente el diccionario de `clasificacion` procesando los resultados de la
+                            `jornada`. Suma 3pt ganador, 1pt empate.</p>
+                        <div class="editor-wrap">
+                            <div class="editor-simulation">
+                                <textarea id="py-code-8" placeholder="clasificacion = {'Betis': 10, 'Sevilla': 8, 'Valencia': 5, 'Villarreal': 3}
+# (Local, GolesL, Visitante, GolesV)
+jornada = [('Betis', 2, 'Sevilla', 1), ('Valencia', 1, 'Villarreal', 1)]
+"></textarea>
+                            </div>
+                            <button class="btn btn-primary btn-run"
+                                onclick="runCodeSimulation('py-8', '{&apos;Betis&apos;: 13, &apos;Sevilla&apos;: 8, &apos;Valencia&apos;: 6, &apos;Villarreal&apos;: 4}', 'py-exe')"><i
+                                    class="fa-solid fa-play"></i> Ejecutar Código</button>
+                        </div>
+                        <div class="output-console hidden" id="out-py-8"></div>
+                        <p class="hint-text"><i class="fa-solid fa-circle-question"></i> Pista: Iteración múltiple: for
+                            loca, g_l, visi, g_v in jornada: Evalúa los goles y añade a dict.</p>
+                        <button class="btn btn-outline show-solution-btn"><i class="fa-solid fa-eye"></i> Ver
+                            Solución</button>
+                        <div class="solution-panel hidden">
+                            <pre><code class="language-python">for loca, g_l, visi, g_v in jornada:
+    if g_l > g_v:
+        clasificacion[loca] += 3
+    elif g_l < g_v:
+        clasificacion[visi] += 3
+    else:
+        clasificacion[loca] += 1
+        clasificacion[visi] += 1
+print(clasificacion)</code></pre>
+                        </div>
+                    </div>
+                </section>
+
+
+                <!-- VISTA 4: EJERCICIOS SQL -->
+                <section id="view-exe-sql" class="view-section">
+                    <header class="view-header">
+                        <h2>Retos Prácticos: SQL</h2>
+                        <p>Genera consultas eficaces para extraer informes de scouting.</p>
+                    </header>
+
+                    <div class="progress-container">
+                        <div class="progress-bar-wrap">
+                            <div class="progress-bar" id="progress-sql-exe" style="width: 0%;"></div>
+                        </div>
+                        <span id="text-sql-exe" class="progress-text">0/11 Completado</span>
+                    </div>
+
+                    <div class="challenge-card">
+                        <span class="badge badge-easy">Básico</span>
+                        <h3>1. INSERT 5 Jugadores</h3>
+                        <p>Añade a tu base de datos de la cantera (tabla_cantera) 3 nuevos jugadores. Columnas: id,
+                            nombre, edad.</p>
+                        <div class="editor-wrap">
+                            <div class="editor-simulation">
+                                <textarea id="sql-code-1"
+                                    placeholder="-- Escribe tu INSERT múltiple aquí..."></textarea>
+                            </div>
+                            <button class="btn btn-primary btn-run"
+                                onclick="runCodeSimulation('sql-1', '3 rows affected.\nRecords inserted successfully.', 'sql-exe')"><i
+                                    class="fa-solid fa-play"></i> Ejecutar SQL</button>
+                        </div>
+                        <div class="output-console hidden" id="out-sql-1"></div>
+                        <p class="hint-text"><i class="fa-solid fa-circle-question"></i> Pista: Usa INSERT INTO tabla
+                            (...) VALUES (...), (...);</p>
+                        <button class="btn btn-outline show-solution-btn"><i class="fa-solid fa-eye"></i> Ver
+                            Solución</button>
+                        <div class="solution-panel hidden">
+                            <pre><code class="language-sql">INSERT INTO tabla_cantera (id, nombre, edad)
+VALUES
+(1, 'Lamine', 16),
+(2, 'Guiu', 18),
+(3, 'Fort', 17);</code></pre>
+                        </div>
+                    </div>
+
+                    <div class="challenge-card">
+                        <span class="badge badge-easy">Básico</span>
+                        <h3>2. Máximos Asistentes</h3>
+                        <p>Tienes la tabla estadisticas_liga. Escribe una consulta SQL para obtener los nombres de los
+                            jugadores y sus asistencias, mostrando solo a los que tienen al menos 5. Ordena mayor a
+                            menor.</p>
+                        <div class="editor-wrap">
+                            <div class="editor-simulation">
+                                <textarea id="sql-code-2" placeholder="SELECT ..."></textarea>
+                            </div>
+                            <button class="btn btn-primary btn-run"
+                                onclick="runCodeSimulation('sql-2', 'nombre_jugador | asistencias\n-----------------------------\nDe Bruyne      | 15\nKroos          | 8\nModric         | 6', 'sql-exe')"><i
+                                    class="fa-solid fa-play"></i> Ejecutar SQL</button>
+                        </div>
+                        <div class="output-console hidden" id="out-sql-2"></div>
+                        <p class="hint-text"><i class="fa-solid fa-circle-question"></i> Pista: Usa WHERE asistencias >=
+                            5 y ORDER BY ... DESC.</p>
+                        <button class="btn btn-outline show-solution-btn"><i class="fa-solid fa-eye"></i> Ver
+                            Solución</button>
+                        <div class="solution-panel hidden">
+                            <pre><code class="language-sql">SELECT nombre_jugador, asistencias
+FROM estadisticas_liga
+WHERE asistencias >= 5
+ORDER BY asistencias DESC;</code></pre>
+                        </div>
+                    </div>
+
+                    <div class="challenge-card">
+                        <span class="badge badge-easy">Básico</span>
+                        <h3>3. TOP 3 Máximos Goleadores</h3>
+                        <p>Muestra solo los 3 jugadores que más goles han hecho en la tabla_goleadores. Solo columnas:
+                            nombre y goles.</p>
+                        <div class="editor-wrap">
+                            <div class="editor-simulation">
+                                <textarea id="sql-code-3" placeholder="SELECT ..."></textarea>
+                            </div>
+                            <button class="btn btn-primary btn-run"
+                                onclick="runCodeSimulation('sql-3', 'nombre   | goles\n------------------\nHaaland  | 36\nMbappe   | 29\nKane     | 28', 'sql-exe')"><i
+                                    class="fa-solid fa-play"></i> Ejecutar SQL</button>
+                        </div>
+                        <div class="output-console hidden" id="out-sql-3"></div>
+                        <p class="hint-text"><i class="fa-solid fa-circle-question"></i> Pista: Ordena de mayor a menor
+                            y usa LIMIT 3.</p>
+                        <button class="btn btn-outline show-solution-btn"><i class="fa-solid fa-eye"></i> Ver
+                            Solución</button>
+                        <div class="solution-panel hidden">
+                            <pre><code class="language-sql">SELECT nombre, goles
+FROM tabla_goleadores
+ORDER BY goles DESC
+LIMIT 3;</code></pre>
+                        </div>
+                    </div>
+
+                    <div class="challenge-card">
+                        <span class="badge badge-easy">Básico</span>
+                        <h3>4. Promedio goles por equipo</h3>
+                        <p>Usa la tabla resultados (equipo, goles). Saca el promedio de goles que anota cada equipo
+                            usando GROUP BY.</p>
+                        <div class="editor-wrap">
+                            <div class="editor-simulation">
+                                <textarea id="sql-code-4" placeholder="SELECT ..."></textarea>
+                            </div>
+                            <button class="btn btn-primary btn-run"
+                                onclick="runCodeSimulation('sql-4', 'equipo   | promedio\n-------------------\nMadrid   | 2.45\nBarsa    | 2.10\nAtleti   | 1.80', 'sql-exe')"><i
+                                    class="fa-solid fa-play"></i> Ejecutar SQL</button>
+                        </div>
+                        <div class="output-console hidden" id="out-sql-4"></div>
+                        <p class="hint-text"><i class="fa-solid fa-circle-question"></i> Pista: SELECT columna,
+                            AVG(columna_numerica)... GROUP BY columna;</p>
+                        <button class="btn btn-outline show-solution-btn"><i class="fa-solid fa-eye"></i> Ver
+                            Solución</button>
+                        <div class="solution-panel hidden">
+                            <pre><code class="language-sql">SELECT equipo, AVG(goles) AS promedio
+FROM resultados
+GROUP BY equipo;</code></pre>
+                        </div>
+                    </div>
+
+                    <div class="challenge-card">
+                        <span class="badge badge-mid">Intermedio</span>
+                        <h3>5. WHERE con múltiples condiciones</h3>
+                        <p>Extrae de la tabla plantillas a los jugadores del 'Real Madrid' que hayan anotado más de 10
+                            goles.</p>
+                        <div class="editor-wrap">
+                            <div class="editor-simulation">
+                                <textarea id="sql-code-5" placeholder="SELECT ..."></textarea>
+                            </div>
+                            <button class="btn btn-primary btn-run"
+                                onclick="runCodeSimulation('sql-5', 'nombre\n--------\nVinicius\nBellingham', 'sql-exe')"><i
+                                    class="fa-solid fa-play"></i> Ejecutar SQL</button>
+                        </div>
+                        <div class="output-console hidden" id="out-sql-5"></div>
+                        <p class="hint-text"><i class="fa-solid fa-circle-question"></i> Pista: Usa WHERE condicion1 AND
+                            condicion2.</p>
+                        <button class="btn btn-outline show-solution-btn"><i class="fa-solid fa-eye"></i> Ver
+                            Solución</button>
+                        <div class="solution-panel hidden">
+                            <pre><code class="language-sql">SELECT nombre
+FROM plantillas
+WHERE equipo = 'Real Madrid' AND goles > 10;</code></pre>
+                        </div>
+                    </div>
+
+                    <div class="challenge-card">
+                        <span class="badge badge-mid">Intermedio</span>
+                        <h3>6. El Ranking de Fair Play</h3>
+                        <p>Cruza la tabla equipos (id, nombre) con la tabla tarjetas (id_equipo, amarillas, rojas).
+                            Devuelve el nombre y el total de la suma de tarjetas amarillas y rojas, agrupado por equipo.
+                        </p>
+                        <div class="editor-wrap">
+                            <div class="editor-simulation">
+                                <textarea id="sql-code-6" placeholder="-- Usa INNER JOIN"></textarea>
+                            </div>
+                            <button class="btn btn-primary btn-run"
+                                onclick="runCodeSimulation('sql-6', 'nombre    | total\n-----------------\nR.Sociedad| 45\nAthletic  | 52', 'sql-exe')"><i
+                                    class="fa-solid fa-play"></i> Ejecutar SQL</button>
+                        </div>
+                        <div class="output-console hidden" id="out-sql-6"></div>
+                        <p class="hint-text"><i class="fa-solid fa-circle-question"></i> Pista: SUM(t.amarillas +
+                            t.rojas).</p>
+                        <button class="btn btn-outline show-solution-btn"><i class="fa-solid fa-eye"></i> Ver
+                            Solución</button>
+                        <div class="solution-panel hidden">
+                            <pre><code class="language-sql">SELECT e.nombre, SUM(t.amarillas + t.rojas) AS total
+FROM equipos e
+INNER JOIN tarjetas t ON e.id = t.id_equipo
+GROUP BY e.nombre
+ORDER BY total ASC;</code></pre>
+                        </div>
+                    </div>
+
+                    <div class="challenge-card">
+                        <span class="badge badge-mid">Intermedio</span>
+                        <h3>7. Equipos muy activos (HAVING)</h3>
+                        <p>Agrupa la tabla partidos_jugados por equipo, y muestra solo aquellos que tienen un COUNT de
+                            partidos mayor a 20.</p>
+                        <div class="editor-wrap">
+                            <div class="editor-simulation">
+                                <textarea id="sql-code-7" placeholder="SELECT ..."></textarea>
+                            </div>
+                            <button class="btn btn-primary btn-run"
+                                onclick="runCodeSimulation('sql-7', 'equipo   | partidos\n-------------------\nValladolid| 21\nGirona   | 21', 'sql-exe')"><i
+                                    class="fa-solid fa-play"></i> Ejecutar SQL</button>
+                        </div>
+                        <div class="output-console hidden" id="out-sql-7"></div>
+                        <p class="hint-text"><i class="fa-solid fa-circle-question"></i> Pista: El filtro sobre
+                            agrupaciones matemáticas se hace con HAVING.</p>
+                        <button class="btn btn-outline show-solution-btn"><i class="fa-solid fa-eye"></i> Ver
+                            Solución</button>
+                        <div class="solution-panel hidden">
+                            <pre><code class="language-sql">SELECT equipo, COUNT(id_partido) as partidos
+FROM partidos_jugados
+GROUP BY equipo
+HAVING COUNT(id_partido) > 20;</code></pre>
+                        </div>
+                    </div>
+
+                    <div class="challenge-card">
+                        <span class="badge badge-hard">Relacional</span>
+                        <h3>8. JOIN Especial: Plantilla de gala completa</h3>
+                        <p>Únete a la categoría de Consultas Relacionales. Une jugadores (j), equipos (e) y
+                            clasificacion (c). Muestra: Nombre Jugador, Nombre Equipo, Escudo_pais, Puntos ordenado por
+                            puntos equipo DESC.</p>
+                        <div class="editor-wrap">
+                            <div class="editor-simulation">
+                                <textarea id="sql-code-8"
+                                    placeholder="-- Necesitas un triple JOIN (jugadores, equipos, clasificacion)"></textarea>
+                            </div>
+                            <button class="btn btn-primary btn-run"
+                                onclick="runCodeSimulation('sql-8', 'nombre  | equipo  | pais | puntos\n---------------------------------\nBelling.| R.Madrid| ESP  | 85\nPedri   | Barsa   | ESP  | 80', 'sql-exe')"><i
+                                    class="fa-solid fa-play"></i> Ejecutar SQL</button>
+                        </div>
+                        <div class="output-console hidden" id="out-sql-8"></div>
+                        <p class="hint-text"><i class="fa-solid fa-circle-question"></i> Pista: Vas a necesitar
+                            encadenar dos INNER JOIN seguidos desde la tabla base jugadores.</p>
+                        <button class="btn btn-outline show-solution-btn"><i class="fa-solid fa-eye"></i> Ver
+                            Solución</button>
+                        <div class="solution-panel hidden">
+                            <pre><code class="language-sql">SELECT j.nombre, e.nombre AS equipo, e.escudo_pais, c.puntos
+FROM jugadores j
+INNER JOIN equipos e ON j.equipo_id = e.id
+INNER JOIN clasificacion c ON e.id = c.equipo_id
+ORDER BY c.puntos DESC, j.nombre ASC;</code></pre>
+                        </div>
+                    </div>
+
+                    <div class="challenge-card">
+                        <span class="badge badge-hard">Relacional</span>
+                        <h3>9. LEFT JOIN: Partidos huérfanos</h3>
+                        <p>Encuentra qué partidos programados (tabla programacion) no tienen estadio asignado (tabla
+                            estadios). Muestra id_partido, fecha.</p>
+                        <div class="editor-wrap">
+                            <div class="editor-simulation">
+                                <textarea id="sql-code-9" placeholder="-- Usa LEFT JOIN buscando NULLs"></textarea>
+                            </div>
+                            <button class="btn btn-primary btn-run"
+                                onclick="runCodeSimulation('sql-9', 'id_partido | fecha\n-----------------------\n1024       | 2024-05-12', 'sql-exe')"><i
+                                    class="fa-solid fa-play"></i> Ejecutar SQL</button>
+                        </div>
+                        <div class="output-console hidden" id="out-sql-9"></div>
+                        <p class="hint-text"><i class="fa-solid fa-circle-question"></i> Pista: SELECT... LEFT JOIN...
+                            WHERE e.id IS NULL.</p>
+                        <button class="btn btn-outline show-solution-btn"><i class="fa-solid fa-eye"></i> Ver
+                            Solución</button>
+                        <div class="solution-panel hidden">
+                            <pre><code class="language-sql">SELECT p.id_partido, p.fecha
+FROM programacion p
+LEFT JOIN estadios e ON p.estadio_id = e.id
+WHERE e.id IS NULL;</code></pre>
+                        </div>
+                    </div>
+
+                    <div class="challenge-card">
+                        <span class="badge badge-hard">Relacional</span>
+                        <h3>10. Subconsultas: Mejores que su equipo</h3>
+                        <p>Extrae los jugadores (nombre, goles) que tienen MÁS GOLES que la media de la liga entera
+                            (debes usar una subconsulta que calcule la AVG(goles) de toda la liga).</p>
+                        <div class="editor-wrap">
+                            <div class="editor-simulation">
+                                <textarea id="sql-code-10" placeholder="SELECT ..."></textarea>
+                            </div>
+                            <button class="btn btn-primary btn-run"
+                                onclick="runCodeSimulation('sql-10', 'nombre   | goles\n------------------\nGriezmann| 16\nSorloth  | 15', 'sql-exe')"><i
+                                    class="fa-solid fa-play"></i> Ejecutar SQL</button>
+                        </div>
+                        <div class="output-console hidden" id="out-sql-10"></div>
+                        <p class="hint-text"><i class="fa-solid fa-circle-question"></i> Pista: WHERE condicion > (
+                            SELECT AVG(...) FROM... ).</p>
+                        <button class="btn btn-outline show-solution-btn"><i class="fa-solid fa-eye"></i> Ver
+                            Solución</button>
+                        <div class="solution-panel hidden">
+                            <pre><code class="language-sql">SELECT nombre, goles
+FROM jugadores
+WHERE goles > (
+    SELECT AVG(goles) FROM jugadores
+);</code></pre>
+                        </div>
+                    </div>
+
+                    <div class="challenge-card">
+                        <span class="badge badge-hard">Relacional</span>
+                        <h3>11. GROUP BY: Campeones por año</h3>
+                        <p>Junta titulos_equipos (equipo_id, anio_titulo) y equipos_db (id, nombre). Muestra el número
+                            de títulos totales por nombre de equipo ordenado de más laureado al que menos.</p>
+                        <div class="editor-wrap">
+                            <div class="editor-simulation">
+                                <textarea id="sql-code-11" placeholder="SELECT ..."></textarea>
+                            </div>
+                            <button class="btn btn-primary btn-run"
+                                onclick="runCodeSimulation('sql-11', 'nombre   | trofeos\n------------------\nMadrid   | 35\nBarsa    | 27\nAtleti   | 11', 'sql-exe')"><i
+                                    class="fa-solid fa-play"></i> Ejecutar SQL</button>
+                        </div>
+                        <div class="output-console hidden" id="out-sql-11"></div>
+                        <p class="hint-text"><i class="fa-solid fa-circle-question"></i> Pista: INNER JOIN básico
+                            seguido de GROUP BY y COUNT().</p>
+                        <button class="btn btn-outline show-solution-btn"><i class="fa-solid fa-eye"></i> Ver
+                            Solución</button>
+                        <div class="solution-panel hidden">
+                            <pre><code class="language-sql">SELECT e.nombre, COUNT(t.anio_titulo) AS trofeos
+FROM equipos_db e
+INNER JOIN titulos_equipos t ON e.id = t.equipo_id
+GROUP BY e.nombre
+ORDER BY trofeos DESC;</code></pre>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-sql.min.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
